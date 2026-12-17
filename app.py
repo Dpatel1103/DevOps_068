@@ -1,70 +1,72 @@
-from flask import Flask, jsonify, request
 
-app = Flask(__name__)
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI(title="Task Tracker API")
 
 tasks = []
-next_id = 1
+task_id_counter = 1
+
+
+class Task(BaseModel):
+    title: str
+    description: str
+    completed: bool = False
 
 
 @app.get("/")
-def health_check():
-    """Return a simple status message confirming the API is running."""
-    return jsonify({"status": "ok", "service": "task-tracker-api"})
+def home():
+    return {"message": "Welcome to Task Tracker API"}
 
 
 @app.get("/tasks")
-def list_tasks():
-    """Return all tracked tasks."""
-    return jsonify({"tasks": tasks})
+def get_tasks():
+    return tasks
 
 
 @app.post("/tasks")
-def create_task():
-    """Create a new task from a JSON payload containing a title."""
-    global next_id
-    data = request.get_json(silent=True) or {}
-    title = (data.get("title") or "").strip()
-    if not title:
-        return jsonify({"error": "Field 'title' is required"}), 400
+def create_task(task: Task):
+    global task_id_counter
 
-    task = {
-        "id": next_id,
-        "title": title,
-        "completed": bool(data.get("completed", False)),
+    new_task = {
+        "id": task_id_counter,
+        "title": task.title,
+        "description": task.description,
+        "completed": task.completed
     }
-    next_id += 1
-    tasks.append(task)
-    return jsonify(task), 201
+
+    tasks.append(new_task)
+    task_id_counter += 1
+
+    return new_task
 
 
-@app.patch("/tasks/<int:task_id>")
-def update_task(task_id: int):
-    """Update an existing task's title or completion status."""
-    data = request.get_json(silent=True) or {}
+@app.get("/tasks/{task_id}")
+def get_task(task_id: int):
     for task in tasks:
         if task["id"] == task_id:
-            if "title" in data:
-                title = (data["title"] or "").strip()
-                if not title:
-                    return jsonify({"error": "Field 'title' cannot be empty"}), 400
-                task["title"] = title
-            if "completed" in data:
-                task["completed"] = bool(data["completed"])
-            return jsonify(task)
+            return task
 
-    return jsonify({"error": "Task not found"}), 404
+    raise HTTPException(status_code=404, detail="Task not found")
 
 
-@app.delete("/tasks/<int:task_id>")
-def delete_task(task_id: int):
-    """Delete a task by its ID."""
-    for index, task in enumerate(tasks):
+@app.put("/tasks/{task_id}")
+def update_task(task_id: int, updated_task: Task):
+    for task in tasks:
         if task["id"] == task_id:
-            removed = tasks.pop(index)
-            return jsonify({"deleted": removed})
+            task["title"] = updated_task.title
+            task["description"] = updated_task.description
+            task["completed"] = updated_task.completed
+            return task
 
-    return jsonify({"error": "Task not found"}), 404
+    raise HTTPException(status_code=404, detail="Task not found")
 
 
-if __name__ == "__main__":
-    app.run(debug=True)
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id: int):
+    for task in tasks:
+        if task["id"] == task_id:
+            tasks.remove(task)
+            return {"message": "Task deleted successfully"}
+
+    raise HTTPException(status_code=404, detail="Task not found")

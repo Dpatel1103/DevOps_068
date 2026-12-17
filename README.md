@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Task Tracker API
 
 A minimal REST API built with Flask for creating, listing, updating, and deleting tasks.
@@ -25,3 +26,6 @@ A minimal REST API built with Flask for creating, listing, updating, and deletin
 - `POST /tasks` — Create a task (`{"title": "..."}`)
 - `PATCH /tasks/<id>` — Update a task (`{"title": "...", "completed": true}`)
 - `DELETE /tasks/<id>` — Delete a task
+=======
+# DevOps_068
+>>>>>>> fea9216e147f6fd9f04968d4793092bc02262073
