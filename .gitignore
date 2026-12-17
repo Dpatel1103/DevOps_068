@@ -1,0 +1,4 @@
+.vene/
+__pucache__/
+.env
+*.pyc
