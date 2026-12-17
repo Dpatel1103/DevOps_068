@@ -1,27 +1,24 @@
-# Task Tracker API
+# FastAPI Task Tracker
 
-A minimal REST API built with Flask for creating, listing, updating, and deleting tasks.
+A simple Task Tracker API built using FastAPI.
 
-## Setup
+## Features
+- Create a task
+- View all tasks
+- View a task by ID
+- Update a task
+- Delete a task
 
-1. Create and activate a virtual environment:
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-2. Install dependencies:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-3. Run the server:
-   ```powershell
-   python app.py
-   ```
+## Installation
 
-## Endpoints
+Install dependencies:
 
-- `GET /` — Health check
-- `GET /tasks` — List all tasks
-- `POST /tasks` — Create a task (`{"title": "..."}`)
-- `PATCH /tasks/<id>` — Update a task (`{"title": "...", "completed": true}`)
-- `DELETE /tasks/<id>` — Delete a task
+pip install -r requirements.txt
+
+## Run the Application
+
+uvicorn app:app --reload
+
+## API Documentation
+
+Open http://127.0.0.1:8000/docs
