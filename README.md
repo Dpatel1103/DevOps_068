@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-# Task Tracker API
+# DevOps_068 — Task Tracker API
 
-A minimal REST API built with Flask for creating, listing, updating, and deleting tasks.
+A minimal REST API built with FastAPI for creating, listing, updating, and deleting tasks.
 
 ## Setup
 
@@ -16,16 +15,18 @@ A minimal REST API built with Flask for creating, listing, updating, and deletin
    ```
 3. Run the server:
    ```powershell
-   python app.py
+   uvicorn app:app --reload
+   ```
+4. Run automated tests:
+   ```powershell
+   pytest -v
    ```
 
 ## Endpoints
 
-- `GET /` — Health check
+- `GET /` — Health check / welcome message
 - `GET /tasks` — List all tasks
-- `POST /tasks` — Create a task (`{"title": "..."}`)
-- `PATCH /tasks/<id>` — Update a task (`{"title": "...", "completed": true}`)
-- `DELETE /tasks/<id>` — Delete a task
-=======
-# DevOps_068
->>>>>>> fea9216e147f6fd9f04968d4793092bc02262073
+- `POST /tasks` — Create a task (`{"title": "...", "description": "...", "completed": false}`)
+- `GET /tasks/{task_id}` — Get a task by ID
+- `PUT /tasks/{task_id}` — Update a task
+- `DELETE /tasks/{task_id}` — Delete a task
